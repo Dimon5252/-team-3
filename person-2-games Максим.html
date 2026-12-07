@@ -3,763 +3,172 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Топ популярних ігор на ПК — Проєкт з інформатики</title>
+  <title>Популярні комп'ютерні ігри</title>
   <style>
-    /* Основні налаштування сторінки */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      background-color: #1e1e2e;
-      color: #f1f1f1;
-      font-family: 'Segoe UI', Verdana, Arial, sans-serif;
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Шапка сайту */
-    header {
-      background-color: #252538;
-      border-bottom: 3px solid #4ecca3;
-      padding: 25px 20px;
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: 28px;
-      color: #4ecca3;
-      margin-bottom: 8px;
-    }
-
-    header p {
-      font-size: 15px;
-      color: #b8b8d1;
-    }
-
-    /* Головний контейнер */
-    main {
-      max-width: 1150px;
-      width: 100%;
+      background-color: #171723;
+      color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 25px 15px;
-      flex: 1;
+      padding: 20px;
     }
-
-    /* Панель пошуку та кнопок */
-    .controls-panel {
-      background-color: #2a2a3d;
-      border: 2px solid #00adb5;
-      border-radius: 10px;
-      padding: 18px;
-      margin-bottom: 25px;
+    header {
+      text-align: center;
+      margin-bottom: 24px;
     }
-
-    .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
+    header p {
+      color: #a0a0b8;
     }
-
-    #searchInput {
-      flex: 1;
-      min-width: 240px;
-      padding: 10px 14px;
-      font-size: 15px;
-      font-family: inherit;
-      background-color: #1e1e2e;
-      color: #ffffff;
-      border: 2px solid #4ecca3;
-      border-radius: 10px;
-      outline: none;
-    }
-
-    #searchInput:focus {
-      border-color: #00adb5;
-    }
-
-    .random-btn {
-      background-color: #ff9f1c;
-      color: #1e1e2e;
-      font-weight: bold;
-      font-size: 15px;
-      font-family: inherit;
-      padding: 10px 18px;
-      border: 2px solid #ffd166;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .random-btn:hover {
-      background-color: #ffb703;
-    }
-
-    /* Кнопки жанрів */
-    .filter-buttons {
+    .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      align-items: center;
+      margin-bottom: 20px;
     }
-
-    .filter-label {
-      font-size: 14px;
-      color: #b8b8d1;
-      margin-right: 5px;
-    }
-
-    .genre-btn {
-      background-color: #1e1e2e;
-      color: #ffffff;
-      border: 2px solid #00adb5;
-      border-radius: 10px;
-      padding: 7px 14px;
-      font-size: 14px;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .genre-btn:hover {
-      background-color: #34344e;
-    }
-
-    .genre-btn.active {
-      background-color: #4ecca3;
-      color: #1e1e2e;
-      font-weight: bold;
-      border-color: #4ecca3;
-    }
-
-    /* Лічильник знайдених ігор */
-    .stats-bar {
-      margin-bottom: 15px;
-      font-size: 14px;
-      color: #b8b8d1;
-    }
-
-    /* Сітка карток */
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
-    /* Картка гри */
-    .game-card {
-      background-color: #2a2a3d;
-      border: 2px solid #4ecca3;
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .game-card:hover {
-      transform: translateY(-4px);
-      border-color: #00adb5;
-    }
-
-    /* Підсвічування випадкової гри */
-    .game-card.highlighted {
-      border: 3px solid #ff9f1c;
-      box-shadow: 0 0 15px rgba(255, 159, 28, 0.5);
-    }
-
-    /* Кольорова плашка з емодзі зверху картки */
-    .card-banner {
-      height: 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 54px;
-      border-bottom: 2px solid #1e1e2e;
-      position: relative;
-    }
-
-    .year-badge {
-      position: absolute;
-      top: 8px;
-      right: 10px;
-      background-color: rgba(30, 30, 46, 0.8);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: bold;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .card-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
+    input {
       flex: 1;
+      min-width: 200px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #383850;
+      background-color: #232334;
+      color: #f0f0f0;
+      font-size: 15px;
     }
-
-    .card-title {
-      font-size: 19px;
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      background-color: #232334;
+      color: #f0f0f0;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button.active {
+      background-color: #5865f2;
       font-weight: bold;
-      color: #ffffff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background-color: #232334;
+      padding: 16px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+    }
+    .card:hover {
+      border-color: #5865f2;
+    }
+    .card h3 {
+      margin-top: 0;
       margin-bottom: 8px;
     }
-
-    .card-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-      font-size: 12px;
+    .card p {
+      color: #c5c5d8;
+      font-size: 14px;
+      line-height: 1.4;
     }
-
     .tag {
-      padding: 3px 8px;
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 8px;
+      background-color: #171723;
       border-radius: 6px;
-      font-weight: bold;
-    }
-
-    .tag-genre {
-      background-color: #1e1e2e;
-      color: #00adb5;
-      border: 1px solid #00adb5;
-    }
-
-    .tag-free {
-      background-color: #1b4332;
-      color: #74c69d;
-    }
-
-    .tag-paid {
-      background-color: #3c2a4d;
-      color: #d8b4fe;
-    }
-
-    .tag-rating {
-      background-color: #3d3118;
-      color: #ffd166;
-    }
-
-    .card-desc {
-      font-size: 14px;
-      color: #dcdce6;
-      margin-bottom: 16px;
-      flex: 1;
-    }
-
-    .details-btn {
-      width: 100%;
-      padding: 9px 12px;
-      background-color: #00adb5;
-      color: #1e1e2e;
-      font-weight: bold;
-      font-size: 14px;
-      font-family: inherit;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .details-btn:hover {
-      background-color: #4ecca3;
-    }
-
-    /* Повідомлення, якщо нічого не знайдено */
-    .empty-message {
-      display: none;
-      text-align: center;
-      background-color: #2a2a3d;
-      border: 2px solid #00adb5;
-      border-radius: 10px;
-      padding: 30px 15px;
-      font-size: 16px;
-      color: #b8b8d1;
-    }
-
-    /* Модальне вікно */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.75);
-      justify-content: center;
-      align-items: center;
-      padding: 15px;
-      z-index: 100;
-    }
-
-    .modal-box {
-      background-color: #2a2a3d;
-      border: 2px solid #4ecca3;
-      border-radius: 10px;
-      max-width: 520px;
-      width: 100%;
-      padding: 22px;
-      position: relative;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid #3f3f5a;
-      padding-bottom: 12px;
-    }
-
-    .modal-emoji {
-      font-size: 40px;
-    }
-
-    .modal-title {
-      font-size: 22px;
-      color: #4ecca3;
-    }
-
-    .modal-section {
-      background-color: #1e1e2e;
-      border: 1px solid #3f3f5a;
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 12px;
-      font-size: 14px;
-    }
-
-    .modal-section h4 {
-      color: #00adb5;
-      margin-bottom: 5px;
-      font-size: 14px;
-    }
-
-    .close-modal-btn {
-      width: 100%;
-      padding: 10px;
-      background-color: #4ecca3;
-      color: #1e1e2e;
-      font-weight: bold;
-      font-size: 15px;
-      font-family: inherit;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    .close-modal-btn:hover {
-      background-color: #3db88f;
-    }
-
-    /* Підвал */
-    footer {
-      background-color: #252538;
-      border-top: 2px solid #00adb5;
-      text-align: center;
-      padding: 16px;
-      font-size: 14px;
-      color: #b8b8d1;
-      margin-top: 30px;
-    }
-
-    /* Адаптивність для телефонів */
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 22px;
-      }
-      .top-controls {
-        flex-direction: column;
-        align-items: stretch;
-      }
+      font-size: 12px;
+      color: #8ea1e1;
     }
   </style>
 </head>
 <body>
-
-  <!-- Шапка сайту -->
   <header>
-    <h1>🎮 Топ популярних ігор на ПК</h1>
-    <p>Проєкт з інформатики • Учень 9 класу</p>
+    <h1>🎮 Популярні комп'ютерні ігри</h1>
+    <p>Добірка відомих ігор для ПК різних жанрів</p>
   </header>
 
-  <!-- Основний вміст -->
-  <main>
-    <!-- Панель пошуку та фільтрів -->
-    <section class="controls-panel">
-      <div class="top-controls">
-        <input 
-          type="text" 
-          id="searchInput" 
-          placeholder="🔍 Пошук гри за назвою..."
-        >
-        <button type="button" class="random-btn" id="randomGameBtn">
-          🎲 Випадкова гра
-        </button>
-      </div>
+  <div class="controls">
+    <input type="text" id="search" placeholder="Пошук гри...">
+    <button class="active" data-genre="Всі">Всі</button>
+    <button data-genre="Шутери">Шутери</button>
+    <button data-genre="RPG">RPG</button>
+    <button data-genre="Пісочниця">Пісочниця</button>
+  </div>
 
-      <div class="filter-buttons" id="filterButtons">
-        <span class="filter-label">Жанр:</span>
-        <button type="button" class="genre-btn active" data-genre="Усі">Усі</button>
-        <button type="button" class="genre-btn" data-genre="Шутери">Шутери</button>
-        <button type="button" class="genre-btn" data-genre="RPG">RPG</button>
-        <button type="button" class="genre-btn" data-genre="Пісочниці">Пісочниці</button>
-        <button type="button" class="genre-btn" data-genre="Екшн">Екшн</button>
-      </div>
-    </section>
-
-    <!-- Рядок стану -->
-    <div class="stats-bar" id="statsBar">
-      Показано ігор: 10
+  <div class="grid">
+    <div class="card" data-genre="Шутери">
+      <h3>🔫 Counter-Strike 2</h3>
+      <p>Командний тактичний шутер 5 на 5 від Valve.</p>
+      <span class="tag">Шутери • Безкоштовно</span>
     </div>
-
-    <!-- Сітка з картками ігор -->
-    <section class="games-grid" id="gamesGrid"></section>
-
-    <!-- Блок, якщо нічого не знайдено -->
-    <div class="empty-message" id="emptyMessage">
-      На жаль, за вашим запитом ігор не знайдено. Спробуйте змінити пошук або обрати інший жанр!
+    <div class="card" data-genre="Пісочниця">
+      <h3>⛏️ Minecraft</h3>
+      <p>Культова гра про виживання та будівництво у світі з блоків.</p>
+      <span class="tag">Пісочниця • Платно</span>
     </div>
-  </main>
-
-  <!-- Модальне вікно з деталями -->
-  <div class="modal-overlay" id="gameModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span class="modal-emoji" id="modalEmoji">🎮</span>
-        <div>
-          <h2 class="modal-title" id="modalTitle">Назва гри</h2>
-          <small id="modalSubtitle" style="color: #b8b8d1;">Жанр • Рік</small>
-        </div>
-      </div>
-
-      <div class="modal-section">
-        <h4>📋 Про гру:</h4>
-        <p id="modalDesc"></p>
-      </div>
-
-      <div class="modal-section">
-        <h4>💻 Мінімальні системні вимоги:</h4>
-        <p id="modalSpecs"></p>
-      </div>
-
-      <div class="modal-section">
-        <h4>💡 Порада від автора сайту:</h4>
-        <p id="modalTip"></p>
-      </div>
-
-      <button type="button" class="close-modal-btn" id="closeModalBtn">Зрозуміло, закрити</button>
+    <div class="card" data-genre="RPG">
+      <h3>🐺 The Witcher 3: Wild Hunt</h3>
+      <p>Пригодницька рольова гра про відьмака Ґеральта у відкритому світі.</p>
+      <span class="tag">RPG • Платно</span>
+    </div>
+    <div class="card" data-genre="Шутери">
+      <h3>☢️ S.T.A.L.K.E.R. 2</h3>
+      <p>Атмосферний шутер з елементами виживання у Чорнобильській зоні.</p>
+      <span class="tag">Шутери • Платно</span>
+    </div>
+    <div class="card" data-genre="Пісочниця">
+      <h3>🚗 GTA V</h3>
+      <p>Екшн у величезному відкритому світі з сюжетною кампанією та онлайном.</p>
+      <span class="tag">Пісочниця • Платно</span>
+    </div>
+    <div class="card" data-genre="RPG">
+      <h3>🦾 Cyberpunk 2077</h3>
+      <p>Футуристична RPG у мегаполісі Найт-Сіті з насиченим сюжетом.</p>
+      <span class="tag">RPG • Платно</span>
+    </div>
+    <div class="card" data-genre="Шутери">
+      <h3>⚡ Valorant</h3>
+      <p>Динамічний шутер, де влучна стрільба поєднується зі здібностями агентів.</p>
+      <span class="tag">Шутери • Безкоштовно</span>
+    </div>
+    <div class="card" data-genre="Пісочниця">
+      <h3>🗡️ Terraria</h3>
+      <p>Двовимірна пригодницька пісочниця з дослідженням підземель та босами.</p>
+      <span class="tag">Пісочниця • Платно</span>
+    </div>
+    <div class="card" data-genre="RPG">
+      <h3>🐉 Baldur's Gate 3</h3>
+      <p>Масштабна фентезійна RPG з покроковими боями та свободою вибору.</p>
+      <span class="tag">RPG • Платно</span>
     </div>
   </div>
 
-  <!-- Підвал сайту -->
-  <footer>
-    Зроблено на HTML, CSS та JavaScript • 2026 рік
-  </footer>
-
   <script>
-    // База даних з 10 популярних ігор на ПК
-    const games = [
-      {
-        id: 1,
-        title: "Counter-Strike 2",
-        genre: "Шутери",
-        year: 2023,
-        price: "Безкоштовно",
-        isFree: true,
-        rating: "8.9 / 10",
-        emoji: "🔫",
-        bannerColor: "#b45309",
-        description: "Головний командний шутер 5 на 5, у який грають майже всі мої однокласники. Тут головне — влучність, знання розкидок гранат і нормальні тіммейти.",
-        specs: "ОС: Windows 10, Процесор: Intel Core i5-750, ОЗП: 8 ГБ, Відеокарта: від 1 ГБ з підтримкою DirectX 11.",
-        tip: "Обов'язково налаштуй зручний приціл та чутливість мишки на спеціальній карті з Майстерні Steam перед тим, як іти в прем'єр-режим."
-      },
-      {
-        id: 2,
-        title: "S.T.A.L.K.E.R. 2: Серце Чорнобиля",
-        genre: "Шутери",
-        year: 2024,
-        price: "Платна",
-        isFree: false,
-        rating: "9.4 / 10",
-        emoji: "☢️",
-        bannerColor: "#3f6212",
-        description: "Легендарне повернення в Чорнобильську Зону від українських розробників. Дуже атмосферна гра з мутантами, аномаліями та рідними краєвидами.",
-        specs: "ОС: Windows 10/11, Процесор: Ryzen 5 1600X або Core i7-7700K, ОЗП: 16 ГБ, Відеокарта: GTX 1060 6 ГБ / RX 580.",
-        tip: "Завжди носи з собою запас бинтів, аптечок та болтів. І не забудь ставити гру на SSD, бо на звичайному жорсткому диску вона вантажитиметься вічність."
-      },
-      {
-        id: 3,
-        title: "Minecraft",
-        genre: "Пісочниці",
-        year: 2011,
-        price: "Платна",
-        isFree: false,
-        rating: "9.8 / 10",
-        emoji: "⛏️",
-        bannerColor: "#15803d",
-        description: "Гра, яка ніколи не набридає. Можна будувати величезні замки, виживати з друзями на сервері або проходити складні збірки з модами.",
-        specs: "ОС: Windows 10, Процесор: Intel Core i3-3210, ОЗП: 4 ГБ (краще 8 ГБ), Відеокарта: вбудована Intel HD Graphics 4000.",
-        tip: "Ніколи не копай прямо під собою! А якщо хочеш круту графіку, встанови оптимізатор Sodium і легкі шейдери."
-      },
-      {
-        id: 4,
-        title: "Dota 2",
-        genre: "Екшн",
-        year: 2013,
-        price: "Безкоштовно",
-        isFree: true,
-        rating: "9.0 / 10",
-        emoji: "⚔️",
-        bannerColor: "#991b1b",
-        description: "Дуже складна, але неймовірно цікава командна стратегія в реальному часі. Понад сотня героїв, море предметів і кожен матч не схожий на попередній.",
-        specs: "ОС: Windows 10, Процесор: двоядерний від Intel або AMD на 2.8 ГГц, ОЗП: 4 ГБ, Відеокарта: GeForce 8600/9600GT.",
-        tip: "Якщо ти новачок, не бери одразу складних героїв типу Invoker чи Meepo — почни з когось простішого на кшталт Dragon Knight або Sniper."
-      },
-      {
-        id: 5,
-        title: "GTA V",
-        genre: "Екшн",
-        year: 2015,
-        price: "Платна",
-        isFree: false,
-        rating: "9.5 / 10",
-        emoji: "🚗",
-        bannerColor: "#0f766e",
-        description: "Класика відкритого світу з трьома головними героями, крутим сюжетом та веселим режимом GTA Online, де можна проходити пограбування разом із друзями.",
-        specs: "ОС: Windows 10, Процесор: Intel Core i5-3470, ОЗП: 8 ГБ, Відеокарта: NVIDIA GTX 660 2 ГБ.",
-        tip: "В онлайні спочатку накопич гроші на підводний човен Kosatka — пограбування острова Кайо-Періко досі приносить найкращий заробіток."
-      },
-      {
-        id: 6,
-        title: "Відьмак 3: Дикий Гін",
-        genre: "RPG",
-        year: 2015,
-        price: "Платна",
-        isFree: false,
-        rating: "9.9 / 10",
-        emoji: "🐺",
-        bannerColor: "#4c1d95",
-        description: "Найкраща сюжетна RPG про мисливця на чудовиськ Ґеральта з Рівії. Навіть звичайні побічні завдання тут цікавіші, ніж основний сюжет в інших іграх.",
-        specs: "ОС: Windows 10, Процесор: Intel Core i5-2500K, ОЗП: 6 ГБ, Відеокарта: NVIDIA GTX 660 або Radeon HD 7870.",
-        tip: "Не пропускай карткову міні-гру Гвінт! Спочатку здається незрозумілою, але потім затягує на десятки годин."
-      },
-      {
-        id: 7,
-        title: "Cyberpunk 2077",
-        genre: "RPG",
-        year: 2020,
-        price: "Платна",
-        isFree: false,
-        rating: "9.3 / 10",
-        emoji: "🦾",
-        bannerColor: "#a21caf",
-        description: "Неймовірно красиве місто майбутнього Найт-Сіті, круті кіберімпланти та захоплива історія найманця Ві. Після всіх оновлень гра працює просто супер.",
-        specs: "ОС: Windows 10, Процесор: Core i7-6700 або Ryzen 5 1600, ОЗП: 12 ГБ, Відеокарта: GTX 1060 6 ГБ / RX 580.",
-        tip: "Обов'язково спробуй пройти доповнення «Ілюзія свободи» — шпигунський сюжет там зроблений на найвищому рівні."
-      },
-      {
-        id: 8,
-        title: "Fortnite",
-        genre: "Шутери",
-        year: 2017,
-        price: "Безкоштовно",
-        isFree: true,
-        rating: "8.7 / 10",
-        emoji: "🪂",
-        bannerColor: "#1d4ed8",
-        description: "Яскрава королівська битва, де постійно проходять круті івенти, концерти та додаються скіни з улюблених фільмів і аніме.",
-        specs: "ОС: Windows 10, Процесор: Core i3-3225 3.3 ГГц, ОЗП: 8 ГБ, Відеокарта: Intel HD 4000 (але краще дискретна).",
-        tip: "Якщо не встигаєш за кіберспортсменами у будівництві фортець, вмикай режим «Нульова висота» — там вирішує чисто стрільба."
-      },
-      {
-        id: 9,
-        title: "Valorant",
-        genre: "Шутери",
-        year: 2020,
-        price: "Безкоштовно",
-        isFree: true,
-        rating: "8.8 / 10",
-        emoji: "⚡",
-        bannerColor: "#be123c",
-        description: "Тактичний шутер, схожий на CS, але тут кожен персонаж має свої унікальні магічні або технічні здібності. Добре йде навіть на слабких ноутбуках.",
-        specs: "ОС: Windows 10, Процесор: Intel Core 2 Duo E8400, ОЗП: 4 ГБ, Відеокарта: Intel HD 4000.",
-        tip: "Під час стрільби обов'язково зупиняйся, бо на бігу кулі летять куди завгодно, тільки не в ціль."
-      },
-      {
-        id: 10,
-        title: "Terraria",
-        genre: "Пісочниці",
-        year: 2011,
-        price: "Платна",
-        isFree: false,
-        rating: "9.6 / 10",
-        emoji: "🗡️",
-        bannerColor: "#047857",
-        description: "На перший погляд це просто 2D-Майнкрафт, але насправді тут десятки величезних босів, сотні видів зброї та крута прокачка персонажа.",
-        specs: "ОС: Windows 7/10, Процесор: 2.0 ГГц, ОЗП: 2.5 ГБ, Відеокарта: 128 МБ відеопам'яті.",
-        tip: "Тримай під рукою вікіпедію по грі або часто радься з Гідом, щоб знати, як правильно викликати наступного боса."
-      }
-    ];
+    const search = document.getElementById('search');
+    const buttons = document.querySelectorAll('.controls button');
+    const cards = document.querySelectorAll('.card');
+    let currentGenre = 'Всі';
 
-    // Змінні для зберігання поточного стану фільтрів
-    let currentGenre = "Усі";
-    let currentSearch = "";
-    let highlightedGameId = null;
-
-    // Отримуємо елементи зі сторінки
-    const gamesGrid = document.getElementById("gamesGrid");
-    const searchInput = document.getElementById("searchInput");
-    const filterButtons = document.getElementById("filterButtons");
-    const statsBar = document.getElementById("statsBar");
-    const emptyMessage = document.getElementById("emptyMessage");
-    const randomGameBtn = document.getElementById("randomGameBtn");
-
-    // Елементи модального вікна
-    const gameModal = document.getElementById("gameModal");
-    const modalEmoji = document.getElementById("modalEmoji");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalSubtitle = document.getElementById("modalSubtitle");
-    const modalDesc = document.getElementById("modalDesc");
-    const modalSpecs = document.getElementById("modalSpecs");
-    const modalTip = document.getElementById("modalTip");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-
-    // Функція для відображення карток ігор
-    function renderGames() {
-      // Фільтруємо список за жанром і пошуковим запитом
-      const filteredGames = games.filter((game) => {
-        const matchGenre = currentGenre === "Усі" || game.genre === currentGenre;
-        const matchSearch = game.title.toLowerCase().includes(currentSearch.toLowerCase().trim());
-        return matchGenre && matchSearch;
+    function filterGames() {
+      const text = search.value.toLowerCase();
+      cards.forEach(card => {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        const matchGenre = currentGenre === 'Всі' || card.dataset.genre === currentGenre;
+        card.style.display = (title.includes(text) && matchGenre) ? 'block' : 'none';
       });
-
-      // Оновлюємо лічильник
-      statsBar.textContent = `Показано ігор: ${filteredGames.length} із ${games.length}`;
-
-      // Якщо нічого не знайдено — показуємо повідомлення
-      if (filteredGames.length === 0) {
-        gamesGrid.innerHTML = "";
-        emptyMessage.style.display = "block";
-        return;
-      } else {
-        emptyMessage.style.display = "none";
-      }
-
-      // Створюємо HTML-код для кожної картки
-      gamesGrid.innerHTML = filteredGames.map((game) => {
-        const priceClass = game.isFree ? "tag-free" : "tag-paid";
-        const highlightClass = game.id === highlightedGameId ? "highlighted" : "";
-
-        return `
-          <div class="game-card ${highlightClass}" id="card-${game.id}">
-            <div class="card-banner" style="background-color: ${game.bannerColor};">
-              <span>${game.emoji}</span>
-              <span class="year-badge">${game.year} р.</span>
-            </div>
-            <div class="card-body">
-              <h3 class="card-title">${game.title}</h3>
-              <div class="card-meta">
-                <span class="tag tag-genre">${game.genre}</span>
-                <span class="tag ${priceClass}">${game.price}</span>
-                <span class="tag tag-rating">⭐ ${game.rating}</span>
-              </div>
-              <p class="card-desc">${game.description}</p>
-              <button type="button" class="details-btn" onclick="openModal(${game.id})">
-                Детальніше
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
     }
 
-    // Відкриття модального вікна з детальною інформацією
-    function openModal(gameId) {
-      const selectedGame = games.find((g) => g.id === gameId);
-      if (!selectedGame) return;
-
-      modalEmoji.textContent = selectedGame.emoji;
-      modalTitle.textContent = selectedGame.title;
-      modalSubtitle.textContent = `Жанр: ${selectedGame.genre} • Рік виходу: ${selectedGame.year} • Оцінка: ${selectedGame.rating}`;
-      modalDesc.textContent = selectedGame.description;
-      modalSpecs.textContent = selectedGame.specs;
-      modalTip.textContent = selectedGame.tip;
-
-      gameModal.style.display = "flex";
-    }
-
-    // Закриття модального вікна
-    function closeModal() {
-      gameModal.style.display = "none";
-    }
-
-    // Обробка введення тексту в пошук
-    searchInput.addEventListener("input", (event) => {
-      currentSearch = event.target.value;
-      highlightedGameId = null;
-      renderGames();
-    });
-
-    // Обробка натискання на кнопки жанрів
-    filterButtons.addEventListener("click", (event) => {
-      if (event.target.classList.contains("genre-btn")) {
-        // Знімаємо активний клас з усіх кнопок
-        document.querySelectorAll(".genre-btn").forEach((btn) => {
-          btn.classList.remove("active");
-        });
-        // Додаємо активний клас натиснутій кнопці
-        event.target.classList.add("active");
-        currentGenre = event.target.dataset.genre;
-        highlightedGameId = null;
-        renderGames();
-      }
-    });
-
-    // Кнопка "Випадкова гра"
-    randomGameBtn.addEventListener("click", () => {
-      // Скидаємо фільтри, щоб випадкова гра точно була видна на екрані
-      currentGenre = "Усі";
-      currentSearch = "";
-      searchInput.value = "";
-      document.querySelectorAll(".genre-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.genre === "Усі");
+    search.addEventListener('input', filterGames);
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentGenre = btn.dataset.genre;
+        filterGames();
       });
-
-      // Обираємо випадкову гру зі списку
-      const randomIndex = Math.floor(Math.random() * games.length);
-      const randomGame = games[randomIndex];
-      highlightedGameId = randomGame.id;
-
-      renderGames();
-
-      // Плавно прокручуємо сторінку до обраної картки
-      const cardElement = document.getElementById(`card-${randomGame.id}`);
-      if (cardElement) {
-        cardElement.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
     });
-
-    // Закриття модального вікна по кнопці, кліку на фон або клавіші Escape
-    closeModalBtn.addEventListener("click", closeModal);
-    gameModal.addEventListener("click", (event) => {
-      if (event.target === gameModal) {
-        closeModal();
-      }
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeModal();
-      }
-    });
-
-    // Перший запуск відображення карток при завантаженні сторінки
-    renderGames();
   </script>
 </body>
 </html>
