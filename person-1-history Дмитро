@@ -1,1 +1,108 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Історія комп'ютерних ігор</title>
+
+<style>
+body {
+    background: #101014;
+    color: white;
+    font-family: Arial;
+    margin: 0;
+}
+header {
+    background: #191920;
+    padding: 20px;
+    text-align: center;
+}
+h1 { color: #39ff88; }
+h2 { color: #a879ff; }
+nav {
+    background: #252530;
+    padding: 15px;
+    text-align: center;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+section {
+    padding: 25px;
+    margin: 20px;
+    background: #1b1b24;
+    border-radius: 10px;
+}
+p {
+    color: #ccc;
+    line-height: 1.6;
+}
+.card {
+    border-left: 3px solid #39ff88;
+    padding: 10px;
+    margin: 15px 0;
+}
+footer {
+    background: #191920;
+    text-align: center;
+    padding: 15px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>GAME WORLD</h1>
+    <p>Історія комп'ютерних ігор</p>
+</header>
+
+<nav>
+    <a href="#history">Історія</a>
+    <a href="#development">Розвиток</a>
+</nav>
+
+<section id="history">
+    <h2>Як усе починалося?</h2>
+    <p>
+        Перші комп'ютерні ігри з'явилися
+        ще у 1950-х роках. Вони були дуже
+        простими та мали примітивну графіку.
+    </p>
+
+    <div class="card">
+        <h3>1970-ті роки</h3>
+        <p>З'явилися популярні аркадні ігри.</p>
+    </div>
+
+    <div class="card">
+        <h3>1980-ті роки</h3>
+        <p>Стали популярними домашні приставки.</p>
+    </div>
+
+    <div class="card">
+        <h3>1990-ті роки</h3>
+        <p>Почався розвиток 3D-графіки.</p>
+    </div>
+</section>
+
+<section id="development">
+    <h2>Сучасні ігри</h2>
+    <p>
+        Сьогодні комп'ютерні ігри мають
+        реалістичну графіку, цікаві сюжети
+        та можливість грати з друзями онлайн.
+        Також активно розвивається кіберспорт.
+    </p>
+</section>
+
+<footer>
+    GAME WORLD | 2026
+</footer>
+
+</body>
+</html>
+
