@@ -1,1 +1,60 @@
-	Жанри комп'ютерних ігор
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=deial-scale=1.0">
+  <link rel="stylesheet" href="жанри.css">
+  <title>Жанри комп'ютерних ігор</title>
+</head>
+<body>
+
+  <main>
+      <h2>Які бувають ігрові жанри?</h2>
+      <p>
+        Ігровий жанр описує основний стиль гри та її механіку.
+        Багато сучасних ігор поєднують елементи кількох жанрів.
+      </p>
+
+      <article class="card" id="action">
+        <h2>Екшн</h2>
+        <p>
+          Екшн-ігри потребують швидкої реакції та влучності.
+          Гравець бореться з ворогами й проходить небезпечні рівні.
+        </p>
+        <p><strong>Приклади:</strong> DOOM, Fortnite, Call of Duty.</p>
+      </article>
+
+      <article class="card" id="adventure">
+        <h2>Пригодницькі ігри</h2>
+        <p>
+          У пригодницьких іграх гравець досліджує світ,
+          розмовляє з персонажами та розгадує головоломки.
+        </p>
+        <p><strong>Приклади:</strong> Minecraft, Tomb Raider, The Legend of Zelda.</p>
+      </article>
+
+      <article class="card" id="strategy">
+        <h2>Стратегії</h2>
+        <p>
+          Стратегічні ігри вимагають продумування ходів,
+          управління ресурсами та прийняття рішень.
+        </p>
+        <p><strong>Приклади:</strong> Age of Empires, Civilization, StarCraft.</p>
+      </article>
+
+      <article class="card" id="simulation">
+        <h2>Симулятори</h2>
+        <p>
+          Симулятори відтворюють реальні або вигадані процеси:
+          керування транспортом, будівництво або життя персонажа.
+        </p>
+        <p><strong>Приклади:</strong> The Sims, Euro Truck Simulator, Microsoft Flight Simulator.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Навчальний проєкт з HTML та CSS © 2026</p>
+  </footer>
+</body>
+</html>
